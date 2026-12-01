@@ -5,7 +5,7 @@ Para mudanças autorizadas nos outros modos, o baseline requer revisão explíci
 from pathlib import Path
 import hashlib, json, sys
 root=Path(__file__).resolve().parents[1]
-requirements=['index.html','game.js','styles.css','admin.html','calibration.json','gameData.json','data/gameData.manifest.json','data/campaign/campaignData.json','data/campaign/levels/level1.json','data/campaign/levels/level2.json','data/campaign/levels/level3.json','data/guided/gameData.json','data/expert/gameData.json']
+requirements=['index.html','game.html','game.js','styles.css','admin.html','calibration.json','gameData.json','data/gameData.manifest.json','data/campaign/campaignData.json','data/campaign/levels/level1.json','data/campaign/levels/level2.json','data/campaign/levels/level3.json','data/guided/gameData.json','data/expert/gameData.json']
 issues=[]
 for rel in requirements:
     p=root/rel
