@@ -1,17 +1,19 @@
-# Trading Games — Campanha 1.0 RC1
+# Trading Games 2.0 — staging técnico
 
-Candidato à versão estável de 30/11/2026. Site: https://joaopaulocordeiro90-bot.github.io/trading-games/
+Snapshot independente, não incorporar à main da V1. Base comercial: da4670e9d1e21cdaaee341b2440e19a4da66deeb.
 
-## Escopo
-L1: originação pura, 5 rodadas. L2: 5 rodadas, dois modais. L3: 6 rodadas, interação Chicago/câmbio/físico/fretes e competição entre terminais. Porto único Santos, navio 60.000 t. Iniciante e Expert preservados.
+- Portal V7 preservado (alteração exclusiva dos destinos de navegação).
+- L1: mapa original, motor de cálculo e score extraídos sem a tela legada.
+- L2/L3: arquivos aprovados reaproveitados.
+- Iniciante e Expert: primeira interface nativa funcional, usando os dados originais e funções de custo, FIFO, MTM, demurrage, P&L e resultado extraídas da V1.
+- Expert: prévia técnica **sem PIN**, não publicar como ambiente oficial antes de migrar a autenticação. Admin permanece pendente; não editar dados de produção a partir desta prévia.
+- Testes executados no motor: compra, BID, vínculo, FIFO, restrição de corredor, prazo de embarque e caso aprovado L1. Testes completos de navegador, regressão econômica dos dois modos, admin e temas ainda pendentes.
+- Progresso usa as mesmas chaves de localStorage; em GitHub Pages do mesmo domínio pode compartilhar progresso. Não pressupor portabilidade entre domínios/navegadores.
 
-## Operação e manutenção
-- Dados canônicos em data/campaign/levels/levelN.json. Admin edita localmente e exporta o JSON; alterações L2/L3 não entram na versão pública até a publicação do arquivo validado. Os índices e tarifas recalculam custos dependentes. Os textos de reação precisam de revisão humana quando os índices forem editados.
-- Cotações e notícias são simuladas; referências BRZ documentadas. Ferrovia georreferenciada a partir da malha Infra S.A./ANTT, não itinerário operacional homologado. Roteamento rodoviário público OSRM sem restrições específicas de caminhão.
-- GitHub Pages estático, sem autenticação real, dados e respostas inspecionáveis. Não hospedar dados comerciais privados ou senhas. Recordes e desbloqueios locais, não ranking seguro.
-- Publicar via main somente após PR e CI aprovados. A versão anterior permanece recuperável pelo commit b39e4344da862b5a26fdc9640bdadee14097a643.
+## Executar localmente
 
-## Homologação
-Executar python .qa/validate_site.py; node .qa/test_level1_score.cjs; node .qa/test_multimodal.cjs; node .qa/test_multimodal_admin.cjs. O CI executa também testes Selenium desktop e emulação de celular, com capturas. A homologação comercial por usuários e testes em aparelhos físicos permanecem necessários antes de declarar a versão definitiva 1.0.
+`python -m http.server 8080`, abrir http://localhost:8080/. O mapa utiliza Leaflet local e tiles Esri via rede.
 
-Ver docs/level1-final-calibration.md, docs/campaign-multimodal.md, docs/campaign-round-ui-v3.md e docs/homologacao-1-0.md.
+## Transferir para o novo repositório
+
+Criar o repositório vazio trading-games-v2. Exportar apenas a árvore deste snapshot, sem o histórico da V1, e adicionar os arquivos ao novo repositório. Não publicar a prévia Expert sem proteção.
