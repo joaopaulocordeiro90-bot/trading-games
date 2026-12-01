@@ -133,7 +133,7 @@ function renderMarkersIfNeeded(){
 }
 function destroyMap(){
  stopRoute();clearTimeout(tileTimer);clearTimeout(bootTimer);
- if(map){try{map.remove()}catch(e){console.warn('Leaflet remove',e);}}
+ if(map){try{map.stop();map.remove()}catch(e){console.warn('Leaflet remove',e);}}
  map=null;mapNode=null;markLayer=null;routeLayer=null;activeTile=null;portMarker=null;markers=[];renderedRound=0;tileLoaded=false;
 }
 function loadMap(){
@@ -148,7 +148,7 @@ function loadMap(){
  try{
   mapHealth('Inicializando mapa real…');
   // Use the actual current element, not an id that may have been remounted.
-  map=window.L.map(node,{zoomControl:false,preferCanvas:false,minZoom:3,maxZoom:13});
+  map=window.L.map(node,{zoomControl:false,preferCanvas:false,zoomAnimation:false,markerZoomAnimation:false,minZoom:3,maxZoom:13});
   mapNode=node;map.setView([-17.5,-52],5);
   window.L.control.zoom({position:'bottomright'}).addTo(map);
   routeLayer=window.L.layerGroup().addTo(map);markLayer=window.L.layerGroup().addTo(map);
