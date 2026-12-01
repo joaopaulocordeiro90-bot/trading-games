@@ -1,15 +1,15 @@
 {
-  "version": "campaign-brz-origins-v3",
+  "version": "campaign-1.0-rc1",
   "files": {
     "data/guided/gameData.json": "66e770ce11050dfc4eee3aed3a5065f30643eaf0ef4da04d644d3ebc34fd1081",
     "data/expert/gameData.json": "66e770ce11050dfc4eee3aed3a5065f30643eaf0ef4da04d644d3ebc34fd1081",
-    "data/campaign/levels/level2.json": "28ca063e6610653770b7d7935ea3b48f6b04d5cce9f5755f920bfd600de67f6f",
-    "data/campaign/levels/level3.json": "e8c5e6d06428f83ec9f6ce3b92f5532bc5c254be00ee261323c17ce2cfb9935f",
+    "data/campaign/levels/level2.json": "bfea5b0e7af0caf439dfb91fe11fccbb6218b8fbe729629abc5a03a7cc9f70e0",
+    "data/campaign/levels/level3.json": "cb87ff323e3097d82e842308d35b5c4ae6bcda68042f8d00271c575d3b9bb2fd",
     "index.html": "96211a8bb0f2777441c219ef9d283274b360f15721d84f0077e8f82170f16ac1",
     "styles.css": "6cf547cdf6b222085832ec0d33ab863f0de228b69cdf418a06f9a82ddac2d984",
     "style.css": "dd805e6959e58eb4845a761cba6100544dfb902be38add26b74f02d3875e4e86",
     "data/campaign/levels/level1.json": "ecd0cfb83fe20713a232da32de2623b36f6be54deeb6b9c9f955c19b32a8de4c",
-    "campaign-level1-map.js": "4b62310f91964d7a0eca4ad31d123b1039a344a4449a4ed13dbe33ac6d0fc669",
+    "campaign-level1-map.js": "b642e21dd0fbc452e37a2758d9c833ec6f489c4d5605d881fa5502d520b046eb",
     "campaign-level1-map.css": "a380af193ed066152fb4ea402088ad50162053ebd13936a710816213fc6b0c41",
     "data/campaign/campaignData.json": "83d7cfac71ce8bd21d1e9a69ca74e73535a8c84b2b456b1e1e157e300bae3731"
   }

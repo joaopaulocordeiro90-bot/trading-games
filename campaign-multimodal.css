@@ -56,3 +56,5 @@ body{margin:0;background:#e9efed;font-family:Inter,Arial,sans-serif;color:#192b3
 #campaign-l1-realmap .multi-mode{overflow-wrap:anywhere;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:3px}
 #campaign-l1-realmap .multi-mode strong{line-height:1.25}#campaign-l1-realmap .multi-mode small{line-height:1.35}
 #campaign-l1-realmap.multi .l1m-side-head p{line-height:1.4}
+
+.multi-feedback{margin-top:18px;border-top:1px solid #dce8e1;padding-top:8px}.multi-feedback p{color:#5d7669;font-size:12px;line-height:1.5}.multi-feedback-lot{border:1px solid #dce8e1;border-radius:8px;margin:8px 0;padding:10px 12px;font-size:12px;line-height:1.6;overflow-wrap:anywhere}.multi-feedback-lot>strong{color:#195b46;font-size:14px}.multi-result .metrics strong{overflow-wrap:anywhere}.multi-result{box-sizing:border-box}

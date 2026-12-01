@@ -49,10 +49,10 @@
           "uf": "GO",
           "price_brl_sc": 126
         },
-        "news": "Mapas apontam calor e menor chuva nas áreas produtoras dos EUA durante o enchimento de grãos. O mercado reduz expectativas de produtividade. No Brasil, vendedores aguardam a reação de Chicago. Rondonópolis mantém disponibilidade de trens; novas vendas podem estimular descontos pontuais antes de elevar a demanda por capacidade.",
-        "master_news": "Mapas apontam calor e menor chuva nas áreas produtoras dos EUA durante o enchimento de grãos. O mercado reduz expectativas de produtividade. No Brasil, vendedores aguardam a reação de Chicago. Rondonópolis mantém disponibilidade de trens; novas vendas podem estimular descontos pontuais antes de elevar a demanda por capacidade.",
-        "market_headline": "Mapas apontam calor e menor chuva nas áreas produtoras dos EUA durante o enchimento de grãos. O mercado reduz expectativas de produtividade. No Brasil, vendedores aguardam a reação de Chicago. Rondonópolis mantém disponibilidade de trens; novas vendas podem estimular descontos pontuais antes de elevar a demanda por capacidade.",
-        "market_signal": "CBOT pode subir antes do físico brasileiro ajustar integralmente; preços mais firmes podem destravar o farmer selling.",
+        "news": "Mapas apontam calor e menor chuva nas áreas produtoras dos EUA durante o enchimento de grãos. O mercado reduz a expectativa de produtividade. No Brasil, vendedores aguardam Chicago; Rondonópolis dispõe de janelas ferroviárias ainda não preenchidas.",
+        "master_news": "Mapas apontam calor e menor chuva nas áreas produtoras dos EUA durante o enchimento de grãos. O mercado reduz a expectativa de produtividade. No Brasil, vendedores aguardam Chicago; Rondonópolis dispõe de janelas ferroviárias ainda não preenchidas.",
+        "market_headline": "Mapas apontam calor e menor chuva nas áreas produtoras dos EUA durante o enchimento de grãos. O mercado reduz a expectativa de produtividade. No Brasil, vendedores aguardam Chicago; Rondonópolis dispõe de janelas ferroviárias ainda não preenchidas.",
+        "market_signal": "Chicago pode reagir antes do físico brasileiro. O desconto em novas janelas de Rondonópolis pode aparecer antes de um eventual aumento da procura por capacidade.",
         "previous_news_review": "Abertura: compradores cautelosos, logística equilibrada e dólar relativamente estável.",
         "decision_prompt": "Escolha uma origem e um modal, ou avance sem comprar.",
         "offers_exw": [
@@ -261,10 +261,10 @@
           "uf": "GO",
           "price_brl_sc": 129
         },
-        "news": "Com a recuperação das cotações, produtores brasileiros aceleram vendas. As tradings programam retiradas simultâneas e as transportadoras reduzem a validade das ofertas de frete. O fluxo de retiradas aumenta também no MT. Rondonópolis começa a recompor a tarifa, enquanto Rio Verde mantém descontos.",
-        "master_news": "Com a recuperação das cotações, produtores brasileiros aceleram vendas. As tradings programam retiradas simultâneas e as transportadoras reduzem a validade das ofertas de frete. O fluxo de retiradas aumenta também no MT. Rondonópolis começa a recompor a tarifa, enquanto Rio Verde mantém descontos.",
-        "market_headline": "Com a recuperação das cotações, produtores brasileiros aceleram vendas. As tradings programam retiradas simultâneas e as transportadoras reduzem a validade das ofertas de frete. O fluxo de retiradas aumenta também no MT. Rondonópolis começa a recompor a tarifa, enquanto Rio Verde mantém descontos.",
-        "market_signal": "Mais soja ofertada pode limitar o basis físico, mas a concentração de retiradas tende a encarecer caminhões na sessão seguinte.",
+        "news": "Com a alta de Chicago, produtores brasileiros aceleram vendas. Tradings programam retiradas simultâneas e transportadoras encurtam a validade dos fretes. Em Mato Grosso, cresce a procura por novas janelas ferroviárias, enquanto Rio Verde ainda oferece descontos.",
+        "master_news": "Com a alta de Chicago, produtores brasileiros aceleram vendas. Tradings programam retiradas simultâneas e transportadoras encurtam a validade dos fretes. Em Mato Grosso, cresce a procura por novas janelas ferroviárias, enquanto Rio Verde ainda oferece descontos.",
+        "market_headline": "Com a alta de Chicago, produtores brasileiros aceleram vendas. Tradings programam retiradas simultâneas e transportadoras encurtam a validade dos fretes. Em Mato Grosso, cresce a procura por novas janelas ferroviárias, enquanto Rio Verde ainda oferece descontos.",
+        "market_signal": "O aumento do farmer selling tende a limitar o basis físico e pressionar o rodoviário. As tarifas de Rondonópolis podem subir mesmo com Rio Verde estável ou ligeiramente mais barato.",
         "previous_news_review": "Chicago avançou com o risco climático. O físico subiu menos que a referência externa, e o real se manteve firme. Rondonópolis: tarifa cedeu para R$ 305/t.",
         "decision_prompt": "Escolha uma origem e um modal, ou avance sem comprar.",
         "offers_exw": [
@@ -459,10 +459,10 @@
           "uf": "GO",
           "price_brl_sc": 130
         },
-        "news": "Dados de emprego nos EUA surpreendem para cima e reduzem as apostas em afrouxamento monetário. O dólar ganha força globalmente; fundos realizam lucros em commodities. O produtor brasileiro monitora a alta cambial. A força do dólar e a originação no MT ampliam a demanda por Rondonópolis; o frete de acesso acompanha a escassez de caminhões.",
-        "master_news": "Dados de emprego nos EUA surpreendem para cima e reduzem as apostas em afrouxamento monetário. O dólar ganha força globalmente; fundos realizam lucros em commodities. O produtor brasileiro monitora a alta cambial. A força do dólar e a originação no MT ampliam a demanda por Rondonópolis; o frete de acesso acompanha a escassez de caminhões.",
-        "market_headline": "Dados de emprego nos EUA surpreendem para cima e reduzem as apostas em afrouxamento monetário. O dólar ganha força globalmente; fundos realizam lucros em commodities. O produtor brasileiro monitora a alta cambial. A força do dólar e a originação no MT ampliam a demanda por Rondonópolis; o frete de acesso acompanha a escassez de caminhões.",
-        "market_signal": "Chicago pode corrigir com dólar mais forte. O físico em reais pode resistir, estimular vendas e prolongar a pressão nos fretes.",
+        "news": "Dados de emprego nos EUA surpreendem para cima e reduzem as apostas em afrouxamento monetário. O dólar ganha força globalmente; fundos realizam lucros em commodities. Produtores brasileiros acompanham o câmbio, e a programação de retiradas mantém a demanda por caminhões e trens.",
+        "master_news": "Dados de emprego nos EUA surpreendem para cima e reduzem as apostas em afrouxamento monetário. O dólar ganha força globalmente; fundos realizam lucros em commodities. Produtores brasileiros acompanham o câmbio, e a programação de retiradas mantém a demanda por caminhões e trens.",
+        "market_headline": "Dados de emprego nos EUA surpreendem para cima e reduzem as apostas em afrouxamento monetário. O dólar ganha força globalmente; fundos realizam lucros em commodities. Produtores brasileiros acompanham o câmbio, e a programação de retiradas mantém a demanda por caminhões e trens.",
+        "market_signal": "Chicago pode corrigir com dólar mais forte. O físico em reais pode resistir e a pressão sobre o transporte persistir. As tarifas dos terminais podem reagir em intensidades distintas.",
         "previous_news_review": "O farmer selling acelerou e os fretes rodoviários subiram. O físico avançou moderadamente, com maior disponibilidade de lotes. Rondonópolis: tarifa subiu para R$ 320/t.",
         "decision_prompt": "Escolha uma origem e um modal, ou avance sem comprar.",
         "offers_exw": [
@@ -656,10 +656,10 @@
           "uf": "GO",
           "price_brl_sc": 134
         },
-        "news": "A valorização do dólar sustenta a originação e as tradings intensificam a busca por espaço ferroviário. A operadora eleva as indicações para novas janelas de Rio Verde. Em Chicago, o mercado segue atento à demanda chinesa. Rondonópolis e Rio Verde disputam espaço na malha, com alta mais intensa no terminal mato-grossense.",
-        "master_news": "A valorização do dólar sustenta a originação e as tradings intensificam a busca por espaço ferroviário. A operadora eleva as indicações para novas janelas de Rio Verde. Em Chicago, o mercado segue atento à demanda chinesa. Rondonópolis e Rio Verde disputam espaço na malha, com alta mais intensa no terminal mato-grossense.",
-        "market_headline": "A valorização do dólar sustenta a originação e as tradings intensificam a busca por espaço ferroviário. A operadora eleva as indicações para novas janelas de Rio Verde. Em Chicago, o mercado segue atento à demanda chinesa. Rondonópolis e Rio Verde disputam espaço na malha, com alta mais intensa no terminal mato-grossense.",
-        "market_signal": "Tarifa ferroviária mais alta pode neutralizar parte do ganho cambial. Caminhões ainda estão comprometidos com retiradas anteriores.",
+        "news": "O dólar mais firme sustenta a originação. Tradings intensificam a busca por novas janelas ferroviárias nos dois terminais, com indicações de reajuste. Parte dos caminhões começa a retornar das retiradas anteriores. Chicago segue atento à demanda chinesa.",
+        "master_news": "O dólar mais firme sustenta a originação. Tradings intensificam a busca por novas janelas ferroviárias nos dois terminais, com indicações de reajuste. Parte dos caminhões começa a retornar das retiradas anteriores. Chicago segue atento à demanda chinesa.",
+        "market_headline": "O dólar mais firme sustenta a originação. Tradings intensificam a busca por novas janelas ferroviárias nos dois terminais, com indicações de reajuste. Parte dos caminhões começa a retornar das retiradas anteriores. Chicago segue atento à demanda chinesa.",
+        "market_signal": "O reajuste ferroviário pode neutralizar o ganho cambial. O rodoviário tende a aliviar antes da ferrovia. Uma origem próxima de Rondonópolis pode ter acesso mais barato mesmo com tarifa ferroviária maior.",
         "previous_news_review": "O dólar subiu, Chicago recuou e o físico ficou firme em reais. A pressão sobre os caminhões persistiu. Rondonópolis: tarifa subiu para R$ 335/t.",
         "decision_prompt": "Escolha uma origem e um modal, ou avance sem comprar.",
         "offers_exw": [
@@ -812,6 +812,12 @@
                 "feeder_brl_t": 115,
                 "rail_brl_t": 335,
                 "brl_t": 450
+              },
+              "rail_alt": {
+                "terminal": "rio_verde",
+                "feeder_brl_t": 255,
+                "rail_brl_t": 205,
+                "brl_t": 460
               }
             },
             "destination_port": "Santos",
@@ -824,7 +830,8 @@
               "road_santos_brl_t": 430,
               "feeder_brl_t": 95,
               "terminal": "rondonopolis",
-              "feeder_kind": "observed_spot_reference"
+              "feeder_kind": "observed_spot_reference",
+              "alternative_rio_verde_brl_t": 210
             },
             "price_reference": {
               "kind": "observed_screen_reference",
@@ -861,10 +868,10 @@
           "uf": "GO",
           "price_brl_sc": 135
         },
-        "news": "Importadores chineses reduzem novas consultas após antecipar parte da cobertura. Tradings ajustam seus bids e postergam novas retiradas. A ocupação ferroviária começa a normalizar, mas a tarifa contratada para novas janelas ainda não recuou. Menor volume de novas retiradas alivia as negociações ferroviárias; Rondonópolis reage mais intensamente que Rio Verde.",
-        "master_news": "Importadores chineses reduzem novas consultas após antecipar parte da cobertura. Tradings ajustam seus bids e postergam novas retiradas. A ocupação ferroviária começa a normalizar, mas a tarifa contratada para novas janelas ainda não recuou. Menor volume de novas retiradas alivia as negociações ferroviárias; Rondonópolis reage mais intensamente que Rio Verde.",
-        "market_headline": "Importadores chineses reduzem novas consultas após antecipar parte da cobertura. Tradings ajustam seus bids e postergam novas retiradas. A ocupação ferroviária começa a normalizar, mas a tarifa contratada para novas janelas ainda não recuou. Menor volume de novas retiradas alivia as negociações ferroviárias; Rondonópolis reage mais intensamente que Rio Verde.",
-        "market_signal": "CBOT e bids podem ceder; a redução das retiradas tende a aliviar primeiro o rodo. A ferrovia pode reagir com defasagem.",
+        "news": "Importadores chineses reduzem novas consultas após antecipar parte da cobertura. Tradings ajustam os bids e postergam retiradas. A procura por novas janelas ferroviárias começa a normalizar, embora as tarifas atuais ainda estejam elevadas.",
+        "master_news": "Importadores chineses reduzem novas consultas após antecipar parte da cobertura. Tradings ajustam os bids e postergam retiradas. A procura por novas janelas ferroviárias começa a normalizar, embora as tarifas atuais ainda estejam elevadas.",
+        "market_headline": "Importadores chineses reduzem novas consultas após antecipar parte da cobertura. Tradings ajustam os bids e postergam retiradas. A procura por novas janelas ferroviárias começa a normalizar, embora as tarifas atuais ainda estejam elevadas.",
+        "market_signal": "Chicago e o físico podem ceder. A redução das retiradas tende a aliviar primeiro o rodoviário; os dois terminais podem reduzir tarifas, com ajuste mais intenso em Rondonópolis.",
         "previous_news_review": "A busca por capacidade elevou a tarifa ferroviária. O câmbio sustentou o físico; a volta parcial de caminhões reduziu a pressão rodoviária. Rondonópolis: tarifa subiu para R$ 390/t.",
         "decision_prompt": "Escolha uma origem e um modal, ou avance sem comprar.",
         "offers_exw": [
@@ -1066,10 +1073,10 @@
           "uf": "GO",
           "price_brl_sc": 130
         },
-        "news": "Última sessão: Chicago cedeu com a menor demanda, o dólar devolveu parte da alta e as pedidas no interior recuaram. Caminhões voltam a disputar cargas. As tarifas ferroviárias começam a normalizar, sem retornar aos níveis iniciais. As tarifas dos dois terminais recuam, mas a competitividade depende do primeiro trecho rodoviário.",
-        "master_news": "Última sessão: Chicago cedeu com a menor demanda, o dólar devolveu parte da alta e as pedidas no interior recuaram. Caminhões voltam a disputar cargas. As tarifas ferroviárias começam a normalizar, sem retornar aos níveis iniciais. As tarifas dos dois terminais recuam, mas a competitividade depende do primeiro trecho rodoviário.",
-        "market_headline": "Última sessão: Chicago cedeu com a menor demanda, o dólar devolveu parte da alta e as pedidas no interior recuaram. Caminhões voltam a disputar cargas. As tarifas ferroviárias começam a normalizar, sem retornar aos níveis iniciais. As tarifas dos dois terminais recuam, mas a competitividade depende do primeiro trecho rodoviário.",
-        "market_signal": "Reavalie todos os componentes do replacement. A queda do flat price não garante um basis melhor; complete a carga dentro da meta.",
+        "news": "Última sessão: Chicago e o físico cederam com a menor demanda, o dólar devolveu parte da alta e caminhões voltaram a disputar cargas. As tarifas dos dois terminais recuaram, mas permanecem acima da abertura.",
+        "master_news": "Última sessão: Chicago e o físico cederam com a menor demanda, o dólar devolveu parte da alta e caminhões voltaram a disputar cargas. As tarifas dos dois terminais recuaram, mas permanecem acima da abertura.",
+        "market_headline": "Última sessão: Chicago e o físico cederam com a menor demanda, o dólar devolveu parte da alta e caminhões voltaram a disputar cargas. As tarifas dos dois terminais recuaram, mas permanecem acima da abertura.",
+        "market_signal": "Reavalie todos os componentes do replacement. Queda do flat price não garante basis melhor. Complete o saldo dentro da meta.",
         "previous_news_review": "A redução das consultas chinesas pressionou Chicago e o físico. O rodoviário reagiu mais rapidamente que a ferrovia, ilustrando a defasagem logística. Rondonópolis: tarifa cedeu para R$ 345/t.",
         "decision_prompt": "Última oportunidade: avalie o saldo e a meta econômica.",
         "offers_exw": [
@@ -1264,5 +1271,5 @@
       "location_kind": "Referência urbana até validação cartográfica"
     }
   },
-  "calibrationVersion": "brz-origins-v3"
+  "calibrationVersion": "campaign-1.0-rc1"
 }

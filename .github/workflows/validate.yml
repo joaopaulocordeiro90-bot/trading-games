@@ -27,6 +27,8 @@ jobs:
         run: node .qa/test_level1_visual_geometry.cjs
       - name: Auditoria multimodal Levels 2 e 3
         run: node .qa/test_multimodal.cjs
+      - name: Validar Admin multimodal
+        run: node .qa/test_multimodal_admin.cjs
       - name: Preparar Chrome e Selenium
         if: github.event_name == 'pull_request'
         run: python -m pip install selenium
@@ -39,6 +41,9 @@ jobs:
       - name: Testar Levels 2 e 3 em navegador
         if: github.event_name == 'pull_request'
         run: python .qa/browser_multimodal.py
+      - name: Validar tela móvel dos três níveis
+        if: github.event_name == 'pull_request'
+        run: python .qa/browser_campaign_mobile.py
       - name: Registrar capturas da interface
         if: always() && github.event_name == 'pull_request'
         uses: actions/upload-artifact@v4

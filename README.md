@@ -1,36 +1,17 @@
-# Trading Games — Site Oficial (ponto de partida)
+# Trading Games — Campanha 1.0 RC1
 
-**Versão-base:** Level 1 BRZ, 12/11/2026. Aplicação estática HTML/CSS/JavaScript.
+Candidato à versão estável de 30/11/2026. Site: https://joaopaulocordeiro90-bot.github.io/trading-games/
 
-## Objetivo
-Repositório dedicado ao Trading Games. O navegador sempre abre `index.html`, com os dados em `data/`, as imagens em `assets/` e as calibrações em `calibration.json`. O modo Campanha é segregado em `data/campaign/levels/level1.json` etc.
+## Escopo
+L1: originação pura, 5 rodadas. L2: 5 rodadas, dois modais. L3: 6 rodadas, interação Chicago/câmbio/físico/fretes e competição entre terminais. Porto único Santos, navio 60.000 t. Iniciante e Expert preservados.
 
-## Publicação — GitHub Pages
-1. Crie no GitHub um repositório com nome `trading-games`, de preferência privado inicialmente, **sem outros projetos dentro**.
-2. Faça upload **do conteúdo desta pasta para a raiz do repositório**. Não faça upload apenas do arquivo ZIP: é preciso extrair os arquivos. Também não coloque tudo dentro de uma subpasta.
-3. Vá em **Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: main → / (root) → Save**.
-4. O site terá endereço `https://<SEU-USUARIO>.github.io/trading-games/` (confirme a URL real mostrada em Settings → Pages).
-5. Depois de publicada, todas as mudanças no ramo de publicação atualizarão o mesmo endereço. Utilize Ctrl+F5 / limpar cache quando necessário.
+## Operação e manutenção
+- Dados canônicos em data/campaign/levels/levelN.json. Admin edita localmente e exporta o JSON; alterações L2/L3 não entram na versão pública até a publicação do arquivo validado. Os índices e tarifas recalculam custos dependentes. Os textos de reação precisam de revisão humana quando os índices forem editados.
+- Cotações e notícias são simuladas; referências BRZ documentadas. Ferrovia georreferenciada a partir da malha Infra S.A./ANTT, não itinerário operacional homologado. Roteamento rodoviário público OSRM sem restrições específicas de caminhão.
+- GitHub Pages estático, sem autenticação real, dados e respostas inspecionáveis. Não hospedar dados comerciais privados ou senhas. Recordes e desbloqueios locais, não ranking seguro.
+- Publicar via main somente após PR e CI aprovados. A versão anterior permanece recuperável pelo commit b39e4344da862b5a26fdc9640bdadee14097a643.
 
-**Atenção:** GitHub Pages não fornece autenticação de usuários nem base de dados no servidor. Uma senha verificada por JavaScript não é segurança. Código, ofertas simuladas, imagens e regras públicas podem ser inspecionados por visitantes. Não inclua negócios privados, senhas nem credenciais do BRZ Report. O Admin opera localmente no navegador; alterações locais não salvam a versão publicada para todos.
+## Homologação
+Executar python .qa/validate_site.py; node .qa/test_level1_score.cjs; node .qa/test_multimodal.cjs; node .qa/test_multimodal_admin.cjs. O CI executa também testes Selenium desktop e emulação de celular, com capturas. A homologação comercial por usuários e testes em aparelhos físicos permanecem necessários antes de declarar a versão definitiva 1.0.
 
-## Regra de isolamento
-**Qualquer alteração do Level 1 não deve afetar os modos Iniciante, Expert, nem outros levels.**
-- A calibração exclusiva do L1 utiliza chaves com prefixo `l1_`.
-- Há hashes protegidos para os dados de Iniciante, Expert, Levels 2 e 3 e arquivos estáticos compartilhados; teste automático `.qa/validate_site.py`.
-- Qualquer mudança em `game.js` compartilhado exige teste funcional de regressão em navegador, pois o teste de hash não prova isolamento de lógica.
-- Desenvolver em branch específica, comparar mudanças, testar os três modos antes de integrar à `main`.
-
-## Próximas evoluções aprovadas — ainda NÃO implementadas neste pacote
-1. Reorganização de UX e de jogabilidade em fases (mercado → ofertas/decisão → resultado), exclusiva do L1.
-2. Calculadora pré-compra opcional: basis e custo CFR equivalente.
-3. Avaliação de desempenho: originação, margem, ocupação e disciplina.
-4. Progressão e desbloqueio do Level 2 depois da aprovação do L1.
-
-## Testes locais
-`python3 -m http.server 8000` e abrir `http://localhost:8000/`.
-
-`python3 .qa/validate_site.py` para integridade estática.
-
-## Versões
-- 2026-11-12: pacote de implantação sem modificações na lógica nem nas telas do jogo — apenas arquivos de publicação, documentação, teste estático e remoção de backups obsoletos da pasta pública.
+Ver docs/level1-final-calibration.md, docs/campaign-multimodal.md, docs/campaign-round-ui-v3.md e docs/homologacao-1-0.md.

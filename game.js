@@ -2685,7 +2685,7 @@ function renderImageScreen(screenId, imgSrc, rd) {
         leafletStyle.crossOrigin = 'anonymous';
         document.head.appendChild(leafletStyle);
         const script = document.createElement('script');
-        script.src = './campaign-level1-map.js?v=20261126-round-v3';
+        script.src = './campaign-level1-map.js?v=20261130-rc1';
         script.onload = () => { if (state.stage === 'r1_home' || state.stage === 'r1_exw') window.CampaignL1Map?.mount(); };
         script.onerror = () => {
           window.__campaignL1MapAssetsStarted = false;
@@ -3310,7 +3310,7 @@ function renderOverlaysForScreen(screenId, rd) {
       const lockedTip = isUnlocked ? '' : 'Desbloqueie os próximos níveis';
       let record = level.id === 1 ? readCampaignL1Record() : null;
       if (level.id !== 1) {
-        try { record = JSON.parse(localStorage.getItem('tg_campaign_multimodal_l'+level.id+'_v3')||'null'); } catch (_) {}
+        try { record = JSON.parse(localStorage.getItem('tg_campaign_multimodal_l'+level.id+'_v4')||'null'); } catch (_) {}
       }
       const ready = level.id === 1 || !!getCampaignLevelData(level.id)?.scenario?.rounds?.length;
       const actions = `<button class="campaign-btn campaign-btn-${isUnlocked&&ready?'dark':'light'}" type="button" ${isUnlocked&&ready?`onclick="window.startCampaignLevel(${level.id})"`:'disabled'}>${isUnlocked&&ready?'Iniciar':isUnlocked?'Em preparação':'Bloqueado'}</button>${record?`<span class="l1-best-score">Melhor nota: ${Number(record.bestScore)||0}/100 ${record.approved?'· aprovado':'· não aprovado'}</span>`:''}`;

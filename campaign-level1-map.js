@@ -89,25 +89,27 @@ function icon(offer,active,confirmed){
  return L.divIcon({className:'',iconSize:[86,69],iconAnchor:[43-offset,47],
  html:'<div class="l1m-money-pin'+(active?' selected':'')+(confirmed?' confirmed':'')+'"><div class="l1m-money-icon">$</div><div class="l1m-money-name">'+name+'</div></div>'});
 }
-function fitSelectedRoute(bounds){
+function fitSelectedRoute(bounds,animate=true){
  if(!map||!bounds||!bounds.isValid())return;
  // Reserve visible space for the floating news card / right drawer (desktop),
  // or the lower drawer (mobile), keeping BOTH endpoints on the visible map.
  const size=map.getSize(),w=size.x||window.innerWidth,h=size.y||window.innerHeight;
  const mobile=w<=760;
- const top=mobile?Math.min(158,Math.round(h*.2)):Math.min(136,Math.round(h*.16));
- const bottom=mobile?Math.min(Math.round(h*.51),Math.max(36,h-top-130)):Math.min(74,Math.round(h*.1));
+ const root=el(ROOT_ID),side=root.querySelector('.l1m-side'),news=el('l1m-news'),head=root.querySelector('.l1m-top'),rect=root.getBoundingClientRect();
+ const bottom=mobile?Math.min((side?.offsetHeight||h*.48)+20,h*.56):Math.min(74,Math.round(h*.1));
+ const topNeed=(mobile?news:head)?.getBoundingClientRect().bottom-rect.top+12;
+ const top=Math.max(20,Math.min(topNeed||100,h-bottom-95));
  const left=mobile?22:Math.min(105,Math.max(25,Math.round(w*.05)));
- const right=mobile?20:Math.min(402,Math.max(265,Math.round(w*.29)));
+ const right=mobile?20:Math.min((side?.offsetWidth||362)+32,w*.48);
  map.fitBounds(bounds.pad(.08),{
   paddingTopLeft:[left,top],paddingBottomRight:[right,bottom],
-  maxZoom:7,animate:true,duration:.45
+  maxZoom:7,animate,duration:.45
  });
 }
 function general(){
  if(!map||!window.L)return;
  const coords=offers().map(o=>COORDS[o.city+'|'+o.uf]).filter(Boolean).concat([PORT]);
- if(coords.length>1)map.fitBounds(L.latLngBounds(coords).pad(.13),{paddingTopLeft:[25,105],paddingBottomRight:[395,65],maxZoom:6,animate:false});
+ if(coords.length>1)fitSelectedRoute(L.latLngBounds(coords).pad(.05),false);
 }
 function redrawMarkers(){
  if(!map||!markLayer)return;
