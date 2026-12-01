@@ -147,6 +147,7 @@
                 <input id="campaignShipmentMonth" type="text" />
               </div>
             </div>
+            <div class="field" id="multiAdminFobbingWrap" hidden><label for="multiAdminFobbing">Fobbing (US$/t)</label><input id="multiAdminFobbing" type="number" min="0" step="0.01"><p class="muted">L2/L3: edição local de cenário. Exporte o JSON e valide-o antes de publicar. O jogo público continua usando os arquivos oficiais.</p></div>
             <div class="field">
               <label for="campaignFixedDestination">Destino</label>
               <input id="campaignFixedDestination" type="text" />
@@ -282,6 +283,7 @@
     </div>
   </div>
 
+  <script src="./campaign-multimodal-admin.js?v=1"></script>
   <script>
     const STORAGE_KEY = 'tradingGame.adminOverrides.v2';
     const MODE_KEYS = ['guided', 'expert', 'campaign'];
@@ -564,6 +566,10 @@
       if (activeModeKey !== 'campaign') return;
       const level = getCampaignLevelData();
       if (!level) return;
+      const multi=Number(level.id)>1;
+      document.getElementById('multiAdminFobbingWrap').hidden=!multi;
+      document.getElementById('multiAdminFobbing').value=level.fixedFobbingUsdT??11;
+      for(const key of ['campaignTargetVolume','campaignFixedPort','campaignFixedPortLabel','campaignFixedDestination','campaignLevelStatus','campaignShipmentMonth','campaignParityFormula']) document.getElementById(key).disabled=multi;
       document.getElementById('campaignLevelName').value = level.name || '';
       document.getElementById('campaignLevelStatus').value = level.status || (Number(level.id) === 1 ? 'active' : 'locked');
       document.getElementById('campaignTargetVolume').value = level.targetVolumeT ?? 60000;
@@ -651,6 +657,7 @@
 
     function readGeneral(){
       readRoundEditorValues();
+      if(activeModeKey==='campaign'&&Number(activeCampaignLevelId)>1)return;
       const scenario = getScenario();
       const rules = getRules();
       if (!scenario || !rules) return;
@@ -773,11 +780,33 @@
       return `<div class="table-wrap"><table><thead><tr><th>BID</th><th>Basis (¢/bu)</th></tr></thead><tbody>${(items || []).map((o, idx) => `<tr><td><input data-path="china_offers.${idx}.label" value="${escapeAttr(o.label || '')}"></td><td><input type="number" step="1" data-path="china_offers.${idx}.basis_cent_bu" value="${o.basis_cent_bu ?? 0}"></td></tr>`).join('')}</tbody></table></div>`;
     }
 
+    function renderMultimodalEditor(rd){
+      const input=(label,p,v,step='0.01')=>'<div class="field"><label>'+escapeHtml(label)+'</label><input type="number" step="'+step+'" data-multi-path="'+p+'" value="'+escapeAttr(v)+'"></div>';
+      const txt=(label,p,v)=>'<div class="field"><label>'+escapeHtml(label)+'</label><textarea data-multi-path="'+p+'">'+escapeHtml(v||'')+'</textarea></div>';
+      return '<div class="stack"><p class="readonly-note">Origens e referências BRZ preservadas. Os custos de acesso e rodo são recalculados pelos índices, as tarifas são compartilhadas por terminal. Totais exibidos correspondem ao último rascunho confirmado.</p><div class="row-3">'+input('Chicago (¢/bu)','cbot_cent_bu',rd.cbot_cent_bu)+input('Dólar (R$/US$)','usd',rd.usd,'0.0001')+input('Físico indicativo Rio Verde (R$/sc)','physical_reference.price_brl_sc',rd.physical_reference.price_brl_sc)+'</div><div class="row-2">'+input('Rodo direto · índice','road_index',rd.road_index,'1')+input('Acesso ao terminal · índice','feeder_index',rd.feeder_index,'1')+input('Tarifa Rio Verde (R$/t)','rail_tariffs.rio_verde',rd.rail_tariffs.rio_verde)+input('Tarifa Rondonópolis (R$/t)','rail_tariffs.rondonopolis',rd.rail_tariffs.rondonopolis)+'</div>'+txt('Notícia-mestre','master_news',rd.master_news)+txt('Sinal de mercado','market_signal',rd.market_signal)+txt('Reação anterior','previous_news_review',rd.previous_news_review)+txt('Orientação da decisão','decision_prompt',rd.decision_prompt)+'<h3>Ofertas EXW e modais</h3>'+rd.offers_exw.map((o,i)=>'<div class="readonly-note"><strong>'+escapeHtml(o.label)+'</strong><div class="row-2">'+input('Preço EXW (R$/sc)','offers_exw.'+i+'.price_brl_saca',o.price_brl_saca)+input('Volume (t)','offers_exw.'+i+'.volume_t',o.volume_t,'1')+'</div>'+Object.entries(o.logistics).map(([k,x])=>'<p>'+escapeHtml(k==='road'?'Rodo direto':x.terminal==='rio_verde'?'Via Rio Verde':'Via Rondonópolis')+': R$ '+x.brl_t.toFixed(2)+'/t'+(k==='road'?'':' (acesso '+x.feeder_brl_t+' + ferro '+x.rail_brl_t+')')+'</p>').join('')+'</div>').join('')+'<button class="btn-primary" type="button" onclick="try{readGeneral();renderRoundEditor();setStatus(\'Rodada recalculada. Exporte o JSON para publicação.\');}catch(e){setStatus(e.message,false);}">Recalcular e validar rodada</button></div>';
+    }
+    function readMultimodalDraft(){
+      const level=getCampaignLevelData(),draft=clone(level),rd=draft.scenario.rounds[activeRoundIndex];
+      document.querySelectorAll('#roundEditor [data-multi-path]').forEach(el=>{const value=el.type==='number'?(el.value.trim()===''?NaN:Number(el.value)):el.value;setByPath(rd,el.dataset.multiPath,value);});
+      const n=k=>{const v=document.getElementById(k).value;return v.trim()===''?NaN:Number(v);};
+      draft.fixedFobbingUsdT=n('multiAdminFobbing');draft.fixedFreightUsdT=n('campaignFixedFreight');draft.fixedSaleBasisCentBu=n('campaignFixedSaleBasis');draft.targetBasisCentBu=n('campaignTargetBasis');
+      draft.name=document.getElementById('campaignLevelName').value.trim()||level.name;
+      draft.summary=document.getElementById('campaignContextGeneral').value.trim()||level.summary;
+      TGMultiAdmin.reconcile(draft);
+      const mode=workingData.modes.campaign,idx=mode.levels.findIndex(l=>Number(l.id)===Number(draft.id));
+      mode.levels[idx]=draft;
+      refreshJson();
+    }
+
     function renderRoundEditor(){
       const scenario = getScenario();
       const rd = scenario?.rounds?.[activeRoundIndex];
       const wrap = document.getElementById('roundEditor');
       if (!rd) { wrap.innerHTML = '<p class="muted">Nenhuma rodada cadastrada neste modo/cenário.</p>'; return; }
+      if (activeModeKey==='campaign'&&Number(activeCampaignLevelId)>1) {
+        wrap.innerHTML=renderMultimodalEditor(rd);
+        return;
+      }
       if (isCampaignL1Admin()) {
         wrap.innerHTML = renderCampaignL1RoundEditor(rd);
       } else {
@@ -795,6 +824,7 @@
       cur[isFinite(parts.at(-1)) ? Number(parts.at(-1)) : parts.at(-1)] = value;
     }
     function readRoundEditorValues(){
+      if(activeModeKey==='campaign'&&Number(activeCampaignLevelId)>1){readMultimodalDraft();return;}
       const rd = getScenario()?.rounds?.[activeRoundIndex];
       if (!rd) return;
       document.querySelectorAll('#roundEditor [data-path]').forEach((el) => {
@@ -905,7 +935,7 @@
         localStorage.setItem('tradingGame.lastExportTarget.v1', JSON.stringify({ path: targetForAudit.path, payload: targetForAudit.payload, savedAt: new Date().toISOString() }));
         workingData = ensureDataShape(payload);
         refreshJson();
-        setStatus(`Alterações salvas no navegador. Recarregue o jogo para aplicar. Modo atual: ${MODE_LABELS[activeModeKey]}.`);
+        setStatus(activeModeKey==='campaign'&&Number(activeCampaignLevelId)>1?'Rascunho multimodal salvo localmente. Exporte e publique o JSON para aplicar ao jogo.':`Alterações salvas no navegador. Recarregue o jogo para aplicar. Modo atual: ${MODE_LABELS[activeModeKey]}.`);
       } catch (e) {
         console.error(e);
         setStatus('Não foi possível salvar as alterações', false);
@@ -949,6 +979,7 @@
         ensureCampaignLevels(mode, legacySeed(baseData || workingData));
         const levelId = Number(activeCampaignLevelId || imported?.id || 1);
         const idx = mode.levels.findIndex(level => Number(level.id) === levelId);
+        if(levelId>1){if(Number(imported.id)!==levelId)throw Error('JSON de outro nível.');TGMultiAdmin.reconcile(imported);}
         const normalized = normalizeCampaignLevel({ ...imported, id: levelId }, null, null);
         if (idx >= 0) mode.levels[idx] = normalized;
         else mode.levels.push(normalized);

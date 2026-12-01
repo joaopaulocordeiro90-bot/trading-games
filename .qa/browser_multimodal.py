@@ -96,13 +96,14 @@ try:
         waitjs("return !!document.querySelector('.multi-result')")
         assert 'RESULTADO SATISFATÓRIO' in js("return document.querySelector('.multi-result').textContent")
         assert '60.000 t' in js("return document.querySelector('.multi-result').textContent")
+        assert 'Diagnóstico das decisões' in js("return document.querySelector('.multi-result').textContent")
         assert 'Rodo direto' in js("return document.querySelector('.multi-result').textContent") and 'Rodo + ferro' in js("return document.querySelector('.multi-result').textContent")
         driver.save_screenshot(str(OUT/f'l{level}-resultado.png'))
         if level==2:
             assert js("return localStorage.getItem('tg_campaign_unlocked_level')")=='3'
             click('a[href="./campaign-multimodal.html?level=3"]')
         else:
-            assert js("return JSON.parse(localStorage.getItem('tg_campaign_multimodal_l3_v3')).approved")
+            assert js("return JSON.parse(localStorage.getItem('tg_campaign_multimodal_l3_v4')).approved")
     print('OK: gates, L2→L3, four origins, real Leaflet, both modals, manual calculator, immutable purchases, 5/6 rounds, approval and progression.')
 finally:
     driver.quit();server.shutdown()

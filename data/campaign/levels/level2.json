@@ -49,10 +49,10 @@
           "uf": "GO",
           "price_brl_sc": 129
         },
-        "news": "Embarques de milho desaceleram no Centro-Oeste. Transportadoras reportam caminhões disponíveis para novas retiradas. Chicago trabalha de lado, com demanda externa sem grandes novidades. Em MT, as descargas em Rondonópolis ainda absorvem parte dos caminhões, e a operadora indica reajuste para novas janelas.",
-        "master_news": "Embarques de milho desaceleram no Centro-Oeste. Transportadoras reportam caminhões disponíveis para novas retiradas. Chicago trabalha de lado, com demanda externa sem grandes novidades. Em MT, as descargas em Rondonópolis ainda absorvem parte dos caminhões, e a operadora indica reajuste para novas janelas.",
-        "market_headline": "Embarques de milho desaceleram no Centro-Oeste. Transportadoras reportam caminhões disponíveis para novas retiradas. Chicago trabalha de lado, com demanda externa sem grandes novidades. Em MT, as descargas em Rondonópolis ainda absorvem parte dos caminhões, e a operadora indica reajuste para novas janelas.",
-        "market_signal": "A disponibilidade de caminhões pode aliviar o rodoviário direto e os acessos ao terminal. A tarifa ferroviária segue estável.",
+        "news": "A desaceleração dos embarques de milho libera caminhões no Centro-Oeste. Transportadoras oferecem novas viagens com menor antecedência. Em Mato Grosso, a ocupação das janelas de Rondonópolis ainda sustenta as indicações ferroviárias. A demanda externa por soja segue lenta.",
+        "master_news": "A desaceleração dos embarques de milho libera caminhões no Centro-Oeste. Transportadoras oferecem novas viagens com menor antecedência. Em Mato Grosso, a ocupação das janelas de Rondonópolis ainda sustenta as indicações ferroviárias. A demanda externa por soja segue lenta.",
+        "market_headline": "A desaceleração dos embarques de milho libera caminhões no Centro-Oeste. Transportadoras oferecem novas viagens com menor antecedência. Em Mato Grosso, a ocupação das janelas de Rondonópolis ainda sustenta as indicações ferroviárias. A demanda externa por soja segue lenta.",
+        "market_signal": "A maior disponibilidade de caminhões pode aliviar tanto o rodo direto quanto o acesso aos terminais. Rio Verde tende a manter a tarifa; Rondonópolis sinaliza um pequeno reajuste.",
         "previous_news_review": "Abertura: fretes próximos do equilíbrio, com diferenças relevantes por praça.",
         "decision_prompt": "Escolha uma origem e um modal, ou avance sem comprar.",
         "offers_exw": [
@@ -243,10 +243,10 @@
           "uf": "GO",
           "price_brl_sc": 127
         },
-        "news": "Com a menor ocupação dos trens, a operadora oferece novas janelas comerciais em Rio Verde. Importadores voltam a consultar soja brasileira, enquanto o dólar permanece firme. Rio Verde disputa novos lotes e reduz a tarifa; Rondonópolis também concede desconto, mas em menor intensidade.",
-        "master_news": "Com a menor ocupação dos trens, a operadora oferece novas janelas comerciais em Rio Verde. Importadores voltam a consultar soja brasileira, enquanto o dólar permanece firme. Rio Verde disputa novos lotes e reduz a tarifa; Rondonópolis também concede desconto, mas em menor intensidade.",
-        "market_headline": "Com a menor ocupação dos trens, a operadora oferece novas janelas comerciais em Rio Verde. Importadores voltam a consultar soja brasileira, enquanto o dólar permanece firme. Rio Verde disputa novos lotes e reduz a tarifa; Rondonópolis também concede desconto, mas em menor intensidade.",
-        "market_signal": "O desconto ferroviário pode reabrir alternativas via Rio Verde; não assuma que o rodo continuará vencendo.",
+        "news": "Com menor ocupação dos trens, Rio Verde anuncia descontos para novas janelas. Rondonópolis também indica redução de tarifas. Importadores asiáticos voltam a consultar soja brasileira e o dólar ganha sustentação.",
+        "master_news": "Com menor ocupação dos trens, Rio Verde anuncia descontos para novas janelas. Rondonópolis também indica redução de tarifas. Importadores asiáticos voltam a consultar soja brasileira e o dólar ganha sustentação.",
+        "market_headline": "Com menor ocupação dos trens, Rio Verde anuncia descontos para novas janelas. Rondonópolis também indica redução de tarifas. Importadores asiáticos voltam a consultar soja brasileira e o dólar ganha sustentação.",
+        "market_signal": "As novas tarifas deverão aparecer na próxima sessão. Chicago e o físico podem reagir às consultas externas; compare os custos completos dos dois modais.",
         "previous_news_review": "O rodoviário cedeu com maior oferta de caminhões. Chicago recuou e a referência física perdeu sustentação. Rondonópolis: tarifa subiu para R$ 325/t.",
         "decision_prompt": "Escolha uma origem e um modal, ou avance sem comprar.",
         "offers_exw": [
@@ -437,10 +437,10 @@
           "uf": "GO",
           "price_brl_sc": 130
         },
-        "news": "A colheita avança nas primeiras áreas do Sudoeste de Goiás e os carregamentos se concentram. As transportadoras elevam as indicações para novas viagens; fundos recompõem posições compradas em Chicago. A concentração de retiradas aumenta a procura por trens em Rondonópolis; as tarifas de ambos os terminais tendem a subir.",
-        "master_news": "A colheita avança nas primeiras áreas do Sudoeste de Goiás e os carregamentos se concentram. As transportadoras elevam as indicações para novas viagens; fundos recompõem posições compradas em Chicago. A concentração de retiradas aumenta a procura por trens em Rondonópolis; as tarifas de ambos os terminais tendem a subir.",
-        "market_headline": "A colheita avança nas primeiras áreas do Sudoeste de Goiás e os carregamentos se concentram. As transportadoras elevam as indicações para novas viagens; fundos recompõem posições compradas em Chicago. A concentração de retiradas aumenta a procura por trens em Rondonópolis; as tarifas de ambos os terminais tendem a subir.",
-        "market_signal": "O rodo deve encarecer, inclusive no primeiro trecho do multimodal. Compare o custo completo, não apenas a tarifa do trem.",
+        "news": "A colheita avança no Sudoeste de Goiás e a programação de retiradas se concentra. Transportadoras encurtam a validade das indicações. Em Mato Grosso, a demanda por espaço ferroviário aumenta. Fundos recompõem posições compradas em Chicago.",
+        "master_news": "A colheita avança no Sudoeste de Goiás e a programação de retiradas se concentra. Transportadoras encurtam a validade das indicações. Em Mato Grosso, a demanda por espaço ferroviário aumenta. Fundos recompõem posições compradas em Chicago.",
+        "market_headline": "A colheita avança no Sudoeste de Goiás e a programação de retiradas se concentra. Transportadoras encurtam a validade das indicações. Em Mato Grosso, a demanda por espaço ferroviário aumenta. Fundos recompõem posições compradas em Chicago.",
+        "market_signal": "O rodoviário e os acessos aos terminais podem encarecer. A pressão ferroviária tende a ser mais intensa em Rondonópolis; Rio Verde ainda dispõe de janelas com preços menores.",
         "previous_news_review": "A ferrovia reduziu a tarifa, Chicago reagiu às consultas externas e o dólar se firmou. O físico se recuperou. Rondonópolis: tarifa cedeu para R$ 295/t.",
         "decision_prompt": "Escolha uma origem e um modal, ou avance sem comprar.",
         "offers_exw": [
@@ -631,10 +631,10 @@
           "uf": "GO",
           "price_brl_sc": 133
         },
-        "news": "A demanda por capacidade ferroviária aumenta após as novas contratações. Com a agenda mais ocupada, a operadora retira descontos para as próximas janelas. Caminhões começam a retornar de descargas em Santos. A ocupação dos dois terminais se intensifica, sobretudo em Rio Verde. As tarifas de Rondonópolis também devem subir.",
-        "master_news": "A demanda por capacidade ferroviária aumenta após as novas contratações. Com a agenda mais ocupada, a operadora retira descontos para as próximas janelas. Caminhões começam a retornar de descargas em Santos. A ocupação dos dois terminais se intensifica, sobretudo em Rio Verde. As tarifas de Rondonópolis também devem subir.",
-        "market_headline": "A demanda por capacidade ferroviária aumenta após as novas contratações. Com a agenda mais ocupada, a operadora retira descontos para as próximas janelas. Caminhões começam a retornar de descargas em Santos. A ocupação dos dois terminais se intensifica, sobretudo em Rio Verde. As tarifas de Rondonópolis também devem subir.",
-        "market_signal": "O ferroviário pode perder competitividade, especialmente para origens com acesso rodoviário caro ao terminal.",
+        "news": "A demanda por capacidade ferroviária cresce nos dois terminais. Rio Verde sinaliza a retirada dos descontos, enquanto Rondonópolis também reajusta as próximas janelas. Caminhões começam a retornar de descargas em Santos. O dólar ganha força e Chicago perde sustentação.",
+        "master_news": "A demanda por capacidade ferroviária cresce nos dois terminais. Rio Verde sinaliza a retirada dos descontos, enquanto Rondonópolis também reajusta as próximas janelas. Caminhões começam a retornar de descargas em Santos. O dólar ganha força e Chicago perde sustentação.",
+        "market_headline": "A demanda por capacidade ferroviária cresce nos dois terminais. Rio Verde sinaliza a retirada dos descontos, enquanto Rondonópolis também reajusta as próximas janelas. Caminhões começam a retornar de descargas em Santos. O dólar ganha força e Chicago perde sustentação.",
+        "market_signal": "O rodoviário pode recuperar competitividade, sobretudo onde o acesso ao terminal é caro. A alta do dólar não elimina a necessidade de comparar os custos em reais.",
         "previous_news_review": "A concentração das retiradas elevou os fretes rodoviários. Chicago e o físico avançaram, e a ferrovia permaneceu competitiva. Rondonópolis: tarifa subiu para R$ 335/t.",
         "decision_prompt": "Escolha uma origem e um modal, ou avance sem comprar.",
         "offers_exw": [
@@ -829,10 +829,10 @@
           "uf": "GO",
           "price_brl_sc": 134
         },
-        "news": "Última janela de originação. A tarifa ferroviária ficou mais firme, enquanto a maior oferta de caminhões aliviou o rodoviário. O dólar sustenta o preço da soja em reais, apesar da correção em Chicago. Os dois terminais estão mais caros que no início; compare a vantagem logística praça a praça.",
-        "master_news": "Última janela de originação. A tarifa ferroviária ficou mais firme, enquanto a maior oferta de caminhões aliviou o rodoviário. O dólar sustenta o preço da soja em reais, apesar da correção em Chicago. Os dois terminais estão mais caros que no início; compare a vantagem logística praça a praça.",
-        "market_headline": "Última janela de originação. A tarifa ferroviária ficou mais firme, enquanto a maior oferta de caminhões aliviou o rodoviário. O dólar sustenta o preço da soja em reais, apesar da correção em Chicago. Os dois terminais estão mais caros que no início; compare a vantagem logística praça a praça.",
-        "market_signal": "Complete a carga avaliando origem e modal. Não há outra rodada.",
+        "news": "Última janela de originação. As duas tarifas ferroviárias subiram e a disponibilidade de caminhões aliviou o rodoviário. O dólar sustenta o físico em reais, apesar da correção de Chicago.",
+        "master_news": "Última janela de originação. As duas tarifas ferroviárias subiram e a disponibilidade de caminhões aliviou o rodoviário. O dólar sustenta o físico em reais, apesar da correção de Chicago.",
+        "market_headline": "Última janela de originação. As duas tarifas ferroviárias subiram e a disponibilidade de caminhões aliviou o rodoviário. O dólar sustenta o físico em reais, apesar da correção de Chicago.",
+        "market_signal": "Complete a carga avaliando origem, modal e saldo. Não haverá outra rodada.",
         "previous_news_review": "O fim dos descontos ferroviários e a liberação de caminhões devolveram competitividade ao rodo direto. Rondonópolis: tarifa subiu para R$ 380/t.",
         "decision_prompt": "Última oportunidade: avalie o saldo e a meta econômica.",
         "offers_exw": [
@@ -1024,5 +1024,5 @@
       "location_kind": "Referência urbana até validação cartográfica"
     }
   },
-  "calibrationVersion": "brz-origins-v3"
+  "calibrationVersion": "campaign-1.0-rc1"
 }

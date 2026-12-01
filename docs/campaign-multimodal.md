@@ -16,3 +16,6 @@ Auditoria comercial: L2 59.049 sequências; 3.379 aprovadas (3.129 multimodais m
 Fretes-base observados da S46 (08–14/11), BRZ Fretes, base4626-358.pdf, grãos, sem ICMS. Multiplicados pelos índices simulados existentes e arredondados em R$ 5/t. Acesso local Rio Verde R$ 45/t é simulado. Preços recalibrados para manter dificuldade de cada oferta; referência de tela de 12/11 para fev/27 registrada quando disponível. Nenhuma tarifa ferroviária é cotação observada. Os recordes v3 ficam separados dos antigos, preservando desbloqueios.
 - L2: 59049 sequências, 5943 aprovadas, 5313 com ambos os modais; 11 rodo, 8 ferro, 1 empate; melhor 98/100.
 - L3: 990000 sequências, 47690 aprovadas, 41182 com ambos os modais; 10 rodo, 13 ferro, 1 empate; melhor 100/100.
+
+## RC1 — 30/11/2026
+Notícias dos L2/L3 ajustadas para distinguir indicações atuais e efeitos na rodada subsequente. Primavera do Leste na R4 do L3 passa a oferecer também Rio Verde (referência S46 R$ 210/t), com Rondonópolis mais competitivo entre os terminais nessa oferta. Os demais custos, preços e volumes permanecem idênticos à v3. Novo diagnóstico ao final; recorde v4 separado, desbloqueios preservados. Dados e geometrias ferroviárias preservados.
