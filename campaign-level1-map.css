@@ -91,3 +91,30 @@
 #campaign-l1-realmap #l1m-health[data-state="error"]{color:#9d4835}
 #campaign-l1-realmap #l1m-map .leaflet-tile{max-width:none!important;max-height:none!important;box-sizing:content-box}
 @media(max-width:760px){#campaign-l1-realmap #l1m-health{left:50%;top:35%;width:80vw;max-width:80vw;flex-direction:column}}
+
+/* Campaign owns the viewport while mounted, without altering the legacy game underneath. */
+html:has(#campaign-l1-realmap),body:has(#campaign-l1-realmap){overflow:hidden;overscroll-behavior:none}
+#campaign-l1-realmap .l1m-top,#campaign-l1-realmap .l1m-side{z-index:2}
+#campaign-l1-realmap .l1m-news,#campaign-l1-realmap .l1m-status,#campaign-l1-realmap .l1m-bottom{pointer-events:none;z-index:1}
+#campaign-l1-realmap .l1m-side-scroll{touch-action:pan-y;overscroll-behavior:contain;overflow-x:hidden}
+#campaign-l1-realmap button,#campaign-l1-realmap select{touch-action:manipulation}
+#campaign-l1-realmap #l1m-health{z-index:890;pointer-events:none}
+#campaign-l1-realmap #l1m-health button{pointer-events:auto}
+@media(max-width:760px){
+#campaign-l1-realmap .l1m-top{min-height:0;gap:5px}
+#campaign-l1-realmap .l1m-brand{min-width:0;flex:1 1 100%;gap:6px}
+#campaign-l1-realmap .l1m-logo{width:29px;height:29px;font-size:13px}
+#campaign-l1-realmap .l1m-top-right{flex:1 1 auto;justify-content:flex-end}
+#campaign-l1-realmap .l1m-rounds{order:0;width:auto;flex:1 1 auto;gap:3px;justify-content:flex-start}
+#campaign-l1-realmap .l1m-rounds>span:not(.l1m-round){display:none}
+#campaign-l1-realmap .l1m-round{width:25px;height:27px}
+#campaign-l1-realmap .l1m-select{max-width:78px;padding:0 4px}
+#campaign-l1-realmap .l1m-top-right .l1m-btn{padding:7px 8px;font-size:11px}
+#campaign-l1-realmap .l1m-news h3{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:3px 0}
+#campaign-l1-realmap .l1m-tabs button{min-height:36px}
+#campaign-l1-realmap .l1m-side{height:48dvh;max-height:410px}
+#campaign-l1-realmap .l1m-foot{padding:7px 9px}
+#campaign-l1-realmap .l1m-commit{margin-top:5px}
+#campaign-l1-realmap .l1m-commit button{min-height:36px;padding:7px 6px}
+#campaign-l1-realmap .l1m-status{bottom:calc(48dvh + 13px);max-width:calc(100vw - 16px);right:8px}
+}

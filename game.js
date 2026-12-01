@@ -2663,6 +2663,7 @@ function renderImageScreen(screenId, imgSrc, rd) {
   };
 
   const afterLayout = () => {
+    if (!wrap?.isConnected || document.getElementById('canvasWrap') !== wrap || state.stage !== screenId) return;
     applyCanvasStageScale();
     if (wrap) { wrap.style.opacity = "1"; }
     renderOverlaysForScreen(screenId, rd);
@@ -2674,7 +2675,7 @@ function renderImageScreen(screenId, imgSrc, rd) {
       if (!window.__campaignL1MapAssetsStarted) {
         window.__campaignL1MapAssetsStarted = true;
         const style = document.createElement('link');
-        style.rel = 'stylesheet'; style.href = './campaign-level1-map.css?v=20261125-mapfix2';
+        style.rel = 'stylesheet'; style.href = './campaign-level1-map.css?v=20261130-rc2';
         document.head.appendChild(style);
         const roundStyle=document.createElement('link');
         roundStyle.rel='stylesheet';roundStyle.href='./campaign-round-ui.css?v=3';roundStyle.dataset.tgRoundUi='1';document.head.appendChild(roundStyle);
@@ -2685,7 +2686,7 @@ function renderImageScreen(screenId, imgSrc, rd) {
         leafletStyle.crossOrigin = 'anonymous';
         document.head.appendChild(leafletStyle);
         const script = document.createElement('script');
-        script.src = './campaign-level1-map.js?v=20261130-rc1';
+        script.src = './campaign-level1-map.js?v=20261130-rc2';
         script.onload = () => { if (state.stage === 'r1_home' || state.stage === 'r1_exw') window.CampaignL1Map?.mount(); };
         script.onerror = () => {
           window.__campaignL1MapAssetsStarted = false;

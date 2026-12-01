@@ -339,7 +339,7 @@ async function requestRoute(){
 }
 function onClick(e){
  const tab=e.target.closest('[data-l1m-tab]');
- if(tab){state.campaign.l1Tab=tab.dataset.l1mTab;panel();return;}
+ if(tab){state.campaign.l1Tab=tab.dataset.l1mTab;panel();const p=el('l1m-panel');if(p)p.scrollTop=0;return;}
  const offer=e.target.closest('[data-l1m-offer]');if(offer){selectOffer(offer.dataset.l1mOffer);return;}
  const btn=e.target.closest('[data-l1m-action]');if(!btn)return;
  const action=btn.dataset.l1mAction;
@@ -377,5 +377,6 @@ function unmount(){
  bootGeneration++;loadingLeaflet=false;destroyMap();
  const root=el(ROOT_ID);if(root)root.remove();
 }
+window.addEventListener('resize',()=>{if(map&&el(ROOT_ID)){map.invalidateSize({pan:false});if(routeBounds?.isValid())fitSelectedRoute(routeBounds,false);else general();}});
 window.CampaignL1Map={mount,unmount,panel,selectOffer,next,requestRoute};
 })();
