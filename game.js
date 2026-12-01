@@ -2663,7 +2663,7 @@ function renderImageScreen(screenId, imgSrc, rd) {
   };
 
   const afterLayout = () => {
-    if (!wrap?.isConnected || document.getElementById('canvasWrap') !== wrap || state.stage !== screenId) return;
+    if (!wrap?.isConnected || document.getElementById('canvasWrap') !== wrap) return;
     applyCanvasStageScale();
     if (wrap) { wrap.style.opacity = "1"; }
     renderOverlaysForScreen(screenId, rd);
