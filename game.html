@@ -3,7 +3,30 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Trading Games (Protótipo)</title>
+  <title>Trading Games</title>
+  <script>
+  (() => {
+    const q=new URLSearchParams(location.search),mode=q.get('mode'),campaign=q.get('campaign')==='1';
+    const legacy=mode==='guided'||mode==='expert';
+    if(campaign){
+      document.documentElement.classList.add('native-campaign-entry');
+      if(q.get('level')!=='1')location.replace('./#campanha');
+    }else if(!legacy){
+      if(q.get('calib')==='1'||q.get('calib')==='true')location.replace('./game.html?mode=guided&calib=1');
+      else location.replace('./#modos');
+      document.documentElement.classList.add('native-campaign-entry');
+    }
+  })();
+  </script>
+  <style>
+    .campaign-entry-loading{display:none}
+    html.native-campaign-entry,html.native-campaign-entry body{background:#f6f8f7;color:#192b35}
+    html.native-campaign-entry .topbar,html.native-campaign-entry #btnMtm,html.native-campaign-entry #calibPanel{display:none!important}
+    html.native-campaign-entry .campaign-entry-loading{display:grid;place-content:center;min-height:88vh;text-align:center;padding:24px;font:14px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+    html.native-campaign-entry .campaign-entry-loading strong{font-size:22px;letter-spacing:-.03em}
+    html.native-campaign-entry .campaign-entry-loading p{color:#60736e}
+    html.native-campaign-entry .campaign-entry-loading a{color:#135f4b}
+  </style>
   <link rel="stylesheet" href="./styles.css" />
 
   <!-- PADRÃO VISUAL DOS MODAIS (igual ao “Vincular Frete ↔ BID”) -->
@@ -112,7 +135,7 @@
     </header>
 
     <div id="calibPanel" class="calib-panel" hidden></div>
-    <main id="screen"></main>
+    <main id="screen"><section class="campaign-entry-loading" aria-live="polite"><strong>Trading Games</strong><p>Preparando a mesa de originação…</p><a href="./#campanha">Voltar à campanha</a></section></main>
   </div>
 
   <!-- ===================================================== -->
@@ -475,7 +498,7 @@
     </div>
   </div>
 
-  <script src="./game.js"></script>
+  <script src="./game.js?v=campaign-native-v2"></script>
 
 
   <button id="btnLongShort" onclick="openLongShortModal()"

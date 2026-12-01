@@ -28,7 +28,7 @@ def close_alert():
     except NoAlertPresentException:pass
 
 try:
-    driver.get('http://127.0.0.1:%s/game.html'%server.server_address[1])
+    driver.get('http://127.0.0.1:%s/game.html?campaign=1&level=1'%server.server_address[1])
     wait.until(lambda d:js("return typeof initCampaignRun==='function' && !!getCampaignLevel(1)?.scenario"))
     js("""initCampaignRun(1);
       state.campaign.introRedirectPending=false;
@@ -85,6 +85,7 @@ try:
     driver.save_screenshot(str(OUT/'l1-map-rota-automatica.png'))
     for rd in range(1,6):
         wait.until(lambda d:js("return state.round")==rd)
+        assert not driver.find_elements(By.CSS_SELECTOR,'#canvasWrap,#canvasStage,#bgImg,#overlayLayer,.hotspot,canvas')
         wait.until(lambda d:len(d.find_elements(By.CSS_SELECTOR,'#l1m-panel'))==1)
         click('#l1m-tabs [data-l1m-tab="offers"]')
         expected=['Sorriso','Primavera do Leste','Mineiros','Jataí','Sinop'][rd-1]

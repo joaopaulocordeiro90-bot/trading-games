@@ -667,7 +667,8 @@ function selectExwOfferForCurrentRound(offer, rd, screenId = "r1_exw") {
     }
   }
   state.choices.exw[state.round] = draft;
-  renderOverlaysForScreen(screenId, rd);
+  if (isCampaignLevel1Exw(screenId)) window.CampaignL1Map?.panel();
+  else renderOverlaysForScreen(screenId, rd);
   setTimerText();
   // O L1 possui guia próprio; não reabre o tutorial genérico de escolha de corredor.
   if (!isCampaignLevel1Exw(screenId)) triggerGuideEvent("r1_exw_first_offer");
@@ -2072,8 +2073,8 @@ async function loadGameData() {
     state.campaign.unlockedLevel = getCampaignUnlockedLevel();
     const entry = new URLSearchParams(window.location.search);
     if (entry.get('campaign') === '1') {
-      setStage('campaign_menu');
       if (entry.get('level') === '1') window.startCampaignLevel(1);
+      else setStage('campaign_menu');
     } else if (entry.get('mode') === 'guided') {
       state.primaryMode = 'scenarios';
       state.gameMode = 'guided';
@@ -2082,7 +2083,7 @@ async function loadGameData() {
       setStage('scenario_select');
       window.selectScenarioMode('expert');
     } else {
-      setStage('tutorial_0');
+      location.replace('./#modos');
     }
   } catch (err) {
     screen.innerHTML = `
@@ -2279,7 +2280,7 @@ function setStage(stage) {
 
   if (!btn) return;
 
-  if (to === "r1_home") {
+  if (to === "r1_home" && !isCampaignMode()) {
     btn.style.display = "block";
     // posiciona o botão embaixo do "canvas" do jogo
     requestAnimationFrame(positionMtmButton);
@@ -2489,6 +2490,31 @@ const totalRounds = state.totalRounds || getActiveRules()?.rounds || 5;
 }
 
 function renderStage() {
+  // Campanha: renderização nativa; nenhum fundo PNG ou hotspot é montado.
+  if (state.stage === 'campaign_menu') {
+    window.CampaignL1Map?.unmount();
+    if (window.__canvasResizeHandler) {
+      window.removeEventListener('resize',window.__canvasResizeHandler);
+      window.__canvasResizeHandler=null;
+    }
+    location.replace('./#campanha');
+    return;
+  }
+  if (isCampaignMode() && Number(state.campaign?.levelId) === 1) {
+    if (window.__canvasResizeHandler) {
+      window.removeEventListener('resize',window.__canvasResizeHandler);
+      window.__canvasResizeHandler=null;
+    }
+    if (['r1_home','r1_exw'].includes(state.stage)) return renderNativeCampaignMap();
+    window.CampaignL1Map?.unmount();
+    if (state.stage==='campaign_result') return renderCampaignResultScreen();
+    return renderNativeCampaignAux();
+  }
+  if (isCampaignMode()) {
+    const level=Number(state.campaign?.levelId);
+    location.replace(level===2||level===3?'./campaign-multimodal.html?level='+level:'./#campanha');
+    return;
+  }
   // Mapa real exclusivo do Level 1. Em resultados, menu ou outros modos,
   // libera a camada visual sem alterar o estado comercial do game.js.
   if (window.CampaignL1Map && !(isCampaignMode() && Number(state.campaign?.levelId) === 1 && ['r1_home','r1_exw'].includes(state.stage))) {
@@ -2496,12 +2522,13 @@ function renderStage() {
   }
   const rd = getRoundData(state.round || 1);
 
-  if (state.stage === "mode_select") return renderPrimaryModeSelect();
+  if (state.stage === "mode_select") { location.replace('./#modos'); return; }
   if (state.stage === "scenario_select") return renderScenarioModeSelect();
-  if (state.stage === "campaign_menu") return renderImageScreen("campaign_menu", "assets/campaign_menu_bg.png", rd);
+  // O menu da campanha é o portal oficial; jamais renderizado por imagem.
   if (state.stage === "campaign_result") return renderCampaignResultScreen();
 
   // ✅ TUTORIAL (5 telas antes do Start)
+  if (state.stage === 'tutorial_0') { location.replace('./#modos'); return; }
   if (state.stage && String(state.stage).startsWith("tutorial_")) {
     const sid = String(state.stage);
     const idx = parseInt(sid.split("_")[1] || "0", 10) || 0;
@@ -2583,7 +2610,54 @@ function renderScenarioModeSelect() {
 }
 
 function renderCampaignMenu() {
-  return renderImageScreen("campaign_menu", "assets/campaign_menu_bg.png", state.roundData[state.round] || {});
+  location.replace('./#campanha');
+}
+
+function renderNativeCampaignMap(){
+  const inMap=()=>isCampaignMode()&&Number(state.campaign?.levelId)===1&&['r1_home','r1_exw'].includes(state.stage);
+  // Shell nativo independente da imagem, inclusive durante o carregamento.
+  if (!document.getElementById('campaign-l1-native-shell')) {
+    screen.innerHTML='<section id="campaign-l1-native-shell" class="campaign-shell"><div class="campaign-card"><h1>Level 1 · Originação pura</h1><p role="status" id="campaign-l1-native-status">Preparando a mesa de originação…</p><button class="campaign-btn campaign-btn-light" onclick="window.backToCampaignMenu()">Voltar à campanha</button><button hidden id="campaign-l1-native-retry" class="campaign-btn campaign-btn-dark" onclick="renderNativeCampaignMap()">Tentar novamente</button></div></section>';
+  }
+  ensureCampaignL1WorkbenchStyle(); // estilos da calculadora didática compartilhada; nenhum caderno é montado
+  if(window.CampaignL1Map){window.CampaignL1Map.mount();return;}
+  if(window.__campaignL1MapAssetsStarted)return;
+  window.__campaignL1MapAssetsStarted=true;
+  const link=(id,href)=>{if(document.getElementById(id))return;const x=document.createElement('link');x.id=id;x.rel='stylesheet';x.href=href;document.head.appendChild(x);};
+  link('campaign-native-map-css','./campaign-level1-map.css?v=20261130-rc2');
+  link('campaign-native-leaflet-css','./vendor/leaflet/leaflet.css?v=1.9.4');
+  if(!document.querySelector('[data-tg-round-ui]')){const x=document.createElement('link');x.rel='stylesheet';x.href='./campaign-round-ui.css?v=3';x.dataset.tgRoundUi='1';document.head.appendChild(x);}
+  ensureCampaignRoundUI().catch(()=>{});
+  const script=document.createElement('script');script.src='./campaign-level1-map.js?v=native-v1';
+  script.onload=()=>{if(inMap())window.CampaignL1Map?.mount();};
+  script.onerror=()=>{window.__campaignL1MapAssetsStarted=false;script.remove();const msg=document.getElementById('campaign-l1-native-status');if(msg)msg.textContent='Não foi possível carregar a interface. Tente novamente.';const retry=document.getElementById('campaign-l1-native-retry');if(retry)retry.hidden=false;};
+  document.head.appendChild(script);
+}
+
+function renderNativeCampaignAux(){
+  const rd=getRoundData(state.round)||{},stage=state.stage,lv=getCampaignLevel(1);
+  const fmt=(n,d=0)=>Number(n||0).toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
+  const bk=calculateCampaignBookSnapshot();
+  let title='',body='',buttons='';
+  if(stage==='r1_news'){
+    title='Notícia-mestre · Rodada '+state.round;
+    body='<h2>'+escapeHtml(rd.master_news||rd.market_headline||rd.news||'')+'</h2><p class="campaign-lead">'+escapeHtml(rd.market_signal||'')+'</p><div class="campaign-metrics"><div class="metric-box"><span>Chicago</span><strong>'+fmt(rd.cbot_cent_bu,2)+' ¢/bu</strong></div><div class="metric-box"><span>USDBRL</span><strong>'+fmt(rd.usd,4)+'</strong></div></div><p class="campaign-lead">'+escapeHtml(rd.decision_prompt||'')+'</p>';
+    buttons='<button class="campaign-btn campaign-btn-dark" onclick="setStage(\'r1_exw\')">Voltar à mesa</button>';
+  } else if(stage==='partials_menu'){
+    title='Posição da operação';
+    body='<div class="campaign-metrics"><div class="metric-box"><span>Volume originado</span><strong>'+fmt(bk.totalUsedT)+' t</strong></div><div class="metric-box"><span>Saldo do navio</span><strong>'+fmt(bk.missingT)+' t</strong></div></div><p class="campaign-lead">Soja · Santos · '+fmt(lv.targetVolumeT)+' t. As demais operações não fazem parte deste nível.</p>';
+    buttons='<button class="campaign-btn campaign-btn-light" onclick="backFromPartials()">Voltar à mesa</button><button class="campaign-btn campaign-btn-dark" onclick="setStage(\'partials_soja\')">Soja originada</button>';
+  } else if(stage==='partials_soja'){
+    title='Soja originada · Compras confirmadas';
+    const rows=Object.entries(state.confirmed?.exw||{}).sort((a,b)=>Number(a[0])-Number(b[0])).map(([r,o])=>'<tr><td>'+escapeHtml(r)+'</td><td>'+escapeHtml(formatOfferDisplayName(o))+'</td><td>'+fmt(o.volume_t)+' t</td><td>R$ '+fmt(o.price_brl_saca,2)+'/sc</td><td>R$ '+fmt(o.freight_brl_t_santos,2)+'/t</td><td>'+fmt(o.ref_cbot_cent_bu,2)+' ¢/bu</td><td>'+fmt(o.ref_cambio,4)+'</td></tr>').join('');
+    body=rows?'<div class="campaign-table-wrap"><table class="campaign-table"><thead><tr><th>Rodada</th><th>Origem</th><th>Volume</th><th>EXW</th><th>Rodoviário</th><th>Chicago</th><th>Câmbio</th></tr></thead><tbody>'+rows+'</tbody></table></div>':'<p class="campaign-lead">Nenhuma compra confirmada até agora.</p>';
+    buttons='<button class="campaign-btn campaign-btn-dark" onclick="backFromPartials()">Voltar à posição</button>';
+  } else {
+    title='Etapa indisponível neste nível';
+    body='<p class="campaign-lead">O Level 1 trabalha exclusivamente com originação rodoviária e embarque pelo Porto de Santos.</p>';
+    buttons='<button class="campaign-btn campaign-btn-dark" onclick="setStage(\'r1_exw\')">Voltar à mesa</button>';
+  }
+  screen.innerHTML='<section class="campaign-shell"><div class="campaign-card campaign-card-xl"><div class="campaign-kicker">TRADING GAMES / LEVEL 1</div><h1>'+title+'</h1>'+body+'<div class="campaign-actions">'+buttons+'</div></div></section>';
 }
 
 function renderCampaignResultScreen() {
@@ -2649,6 +2723,8 @@ function renderCampaignResultScreen() {
 // Render tela por imagem
 // --------------------
 function renderImageScreen(screenId, imgSrc, rd) {
+  // Proteção contra reintrodução de uma tela calibrada na campanha.
+  if (screenId==='campaign_menu'||isCampaignMode()) return renderStage();
   screen.innerHTML = `
     <div class="canvas-screen" id="canvasWrap" style="opacity:0;">
       <div class="canvas-stage" id="canvasStage">
@@ -2681,36 +2757,7 @@ function renderImageScreen(screenId, imgSrc, rd) {
     if (wrap) { wrap.style.opacity = "1"; }
     renderOverlaysForScreen(screenId, rd);
     if (window.updateLinkBidLaterButton) window.updateLinkBidLaterButton(screenId);
-    const level1RealMap = isCampaignMode() && Number(state.campaign?.levelId) === 1 && (screenId === 'r1_home' || screenId === 'r1_exw');
-    if (level1RealMap) {
-      // Mantém o canvas e seus hotspots originais funcionando por baixo do mapa.
-      // A interface Leaflet/Esri só representa o estado, nunca substitui compras, cálculos e score.
-      if (!window.__campaignL1MapAssetsStarted) {
-        window.__campaignL1MapAssetsStarted = true;
-        const style = document.createElement('link');
-        style.rel = 'stylesheet'; style.href = './campaign-level1-map.css?v=20261130-rc2';
-        document.head.appendChild(style);
-        const roundStyle=document.createElement('link');
-        roundStyle.rel='stylesheet';roundStyle.href='./campaign-round-ui.css?v=3';roundStyle.dataset.tgRoundUi='1';document.head.appendChild(roundStyle);
-        ensureCampaignRoundUI().catch(()=>{});
-        const leafletStyle = document.createElement('link');
-        leafletStyle.rel = 'stylesheet';
-        leafletStyle.href = './vendor/leaflet/leaflet.css?v=1.9.4';
-        leafletStyle.crossOrigin = 'anonymous';
-        document.head.appendChild(leafletStyle);
-        const script = document.createElement('script');
-        script.src = './campaign-level1-map.js?v=20261130-rc2';
-        script.onload = () => { if (state.stage === 'r1_home' || state.stage === 'r1_exw') window.CampaignL1Map?.mount(); };
-        script.onerror = () => {
-          window.__campaignL1MapAssetsStarted = false;
-          console.error('Não foi possível carregar a interface real do Level 1; tela anterior preservada.');
-        };
-        document.head.appendChild(script);
-      } else {
-        window.CampaignL1Map?.mount();
-      }
-    }
-    if (!state.guideOverlayOpen && !level1RealMap) {
+    if (!state.guideOverlayOpen) {
       setTimeout(() => maybeOpenGuideForScreen(screenId), 0);
     }
     setTimerText();
@@ -5575,7 +5622,34 @@ function closeCampaignAdvanceModal(){
   modalEl.remove();
 }
 
-// New map-only UX: preserve the legacy canvas controls and the existing economic engine.
+// Interface nativa: operações diretas, sem simulação de clique em hotspot.
+function commitCampaignNativePurchase(){
+  if(!isCampaignLevel1Exw(state.stage)||state.confirmed?.exw?.[state.round])return false;
+  const chosen=state.choices?.exw?.[state.round];if(!chosen)return false;
+  const lv=getCampaignLevel(1),fixedKey=lv.fixedPort||'santos';
+  const already=Object.entries(state.confirmed?.exw||{}).reduce((a,[r,o])=>a+(Number(r)===Number(state.round)?0:Number(o?.volume_t||0)),0);
+  const remaining=Math.max(0,Number(lv.targetVolumeT||0)-already);
+  const offered=Number(chosen.available_volume_t||chosen.volume_t||0);
+  if(!remaining||!Number.isFinite(offered)||offered<=0)return false;
+  const inlandMap=getExwInlandByCorridor(chosen);
+  chosen.available_volume_t=offered;chosen.volume_t=Math.min(offered,remaining);
+  chosen.corredor=fixedKey;chosen.inland_usd_t_selected=Number(inlandMap?.[fixedKey]||0);
+  state.confirmed.exw[state.round]=chosen;
+  upsertExwPositionForRound(state.round,getRoundData(state.round),chosen);
+  setTimerText();
+  window.CampaignL1Map?.panel();
+  return true;
+}
+function discardCampaignNativeOffer(){
+  if(!isCampaignLevel1Exw(state.stage)||state.confirmed?.exw?.[state.round])return false;
+  delete state.choices.exw[state.round];
+  delete state.confirmed.exw[state.round];
+  removeExwPositionForRound(state.round);
+  setTimerText();
+  window.CampaignL1Map?.panel();
+  return true;
+}
+window.discardCampaignNativeOffer=discardCampaignNativeOffer;
 let campaignMapCommitInProgress=false;
 let campaignRoundUIRequest=null;
 function ensureCampaignRoundUI(){
@@ -5605,11 +5679,7 @@ function openCampaignMapRoundDialog(kind){
       if(!isCampaignLevel1Exw(state.stage)||state.round!==round)return;
       if(buy){
         if(state.choices.exw[round]!==chosen||state.confirmed.exw[round])return;
-        const hot=document.querySelector('[data-l1-hot="confirm"]');
-        if(!hot){alert('Controle de compra indisponível. Selecione a oferta novamente.');return;}
-        campaignMapCommitInProgress=true;
-        try{hot.click();}finally{campaignMapCommitInProgress=false;}
-        if(!state.confirmed.exw[round])return;
+        if(!commitCampaignNativePurchase())return;
       }
       nextRound();
     });
