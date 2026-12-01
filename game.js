@@ -2511,6 +2511,11 @@ function renderStage() {
     if (state.stage==='campaign_result') return renderCampaignResultScreen();
     return renderNativeCampaignAux();
   }
+  if (isCampaignMode()) {
+    const level=Number(state.campaign?.levelId);
+    location.replace(level===2||level===3?'./campaign-multimodal.html?level='+level:'./#campanha');
+    return;
+  }
   // Mapa real exclusivo do Level 1. Em resultados, menu ou outros modos,
   // libera a camada visual sem alterar o estado comercial do game.js.
   if (window.CampaignL1Map && !(isCampaignMode() && Number(state.campaign?.levelId) === 1 && ['r1_home','r1_exw'].includes(state.stage))) {
