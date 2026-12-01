@@ -2070,7 +2070,20 @@ async function loadGameData() {
     // ✅ Novo fluxo: antes do Start, abre a tela inicial do tutorial (landing)
     // (o Start original continua existindo como 'home_canva')
     state.campaign.unlockedLevel = getCampaignUnlockedLevel();
-    setStage(new URLSearchParams(window.location.search).get('campaign')==='1'?'campaign_menu':"tutorial_0");
+    const entry = new URLSearchParams(window.location.search);
+    if (entry.get('campaign') === '1') {
+      setStage('campaign_menu');
+      if (entry.get('level') === '1') window.startCampaignLevel(1);
+    } else if (entry.get('mode') === 'guided') {
+      state.primaryMode = 'scenarios';
+      state.gameMode = 'guided';
+      window.startScenarioModeFromMenu();
+    } else if (entry.get('mode') === 'expert') {
+      setStage('scenario_select');
+      window.selectScenarioMode('expert');
+    } else {
+      setStage('tutorial_0');
+    }
   } catch (err) {
     screen.innerHTML = `
       <div class="card">
