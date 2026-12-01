@@ -75,7 +75,27 @@ def enter_l1():
     screen_ready()
 
 try:
-    driver.get(f'http://127.0.0.1:{server.server_address[1]}/')
+    base=f'http://127.0.0.1:{server.server_address[1]}/'
+    driver.get(base)
+    wait.until(lambda d:js("return document.body.classList.contains('at-home') && !!document.querySelector('.harbor')"))
+    assert js("return document.querySelector('canvas')===null")
+    click('#theme-toggle')
+    assert js("return document.documentElement.dataset.theme")=='light'
+    click('#theme-toggle')
+    assert js("return document.documentElement.dataset.theme")=='dark'
+    click('#motion')
+    assert js("return document.body.classList.contains('paused')")
+    click('#motion')
+    click('.hero .primary')
+    wait.until(lambda d:js("return !document.getElementById('modos').hidden"))
+    click('a[href="#campanha"]')
+    wait.until(lambda d:js("return !document.getElementById('campanha').hidden"))
+    assert js("return document.querySelectorAll('#levels .level').length") == 3
+    assert js("return document.querySelectorAll('#levels button[disabled]').length") == 2
+    click('[data-launch="level1"]')
+    wait.until(lambda d: '/game.html?campaign=1&level=1' in d.current_url)
+    wait.until(lambda d:js("return typeof state!=='undefined' && state.campaign?.levelId===1"))
+    driver.get(base+'game.html')
     wait.until(lambda d:js("return typeof initCampaignRun==='function' && !!getCampaignLevel(1)?.scenario"))
     enter_l1()
     # O cenário original deve estar integralmente visível, com os controles alinhados.

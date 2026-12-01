@@ -38,10 +38,10 @@ def ready():
     wait("return !!document.querySelector('.l1m-tabs button.active') && document.querySelector('.l1m-side-scroll').textContent.length>20")
     assert js("return document.querySelector('#l1m-map').clientWidth<=400 && innerWidth<=400")
 try:
-    d.get(url+'?campaign=1')
+    d.get(url+'game.html?campaign=1')
     wait("return !!document.getElementById('campaignLevelsContainer')")
     js("localStorage.setItem('tg_campaign_unlocked_level','3')")
-    d.get(url+'?campaign=1')
+    d.get(url+'game.html?campaign=1')
     wait("return !!document.querySelector('[onclick=\"window.startCampaignLevel(1)\"]')")
     js("window.startCampaignLevel(1)")
     ready()
