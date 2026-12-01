@@ -28,6 +28,7 @@ def click(css):
     return js(f"""const el=document.querySelector({css!r}); if(!el) throw Error('Botão não encontrado: {css}'); el.click();""")
 def no_canvas():
     assert not driver.find_elements(By.CSS_SELECTOR,'#canvasWrap,#canvasStage,#bgImg,#overlayLayer,.hotspot,canvas'), 'Tela legada presente na campanha'
+    assert not js("return !!document.querySelector('.topbar') && getComputedStyle(document.querySelector('.topbar')).display!=='none' && !!document.querySelector('#screen')"), 'Topbar legada visível'
 def ready():
     wait.until(lambda d:js("return !!document.getElementById('campaign-l1-realmap') && document.querySelectorAll('#l1m-map .l1m-money-pin').length===4"))
     no_canvas()
@@ -39,6 +40,23 @@ try:
     driver.get(base)
     wait.until(lambda d:js("return document.body.classList.contains('at-home') && !!document.querySelector('.harbor')"))
     no_canvas()
+    # Verifica o primeiro paint sem o motor JS: não pode piscar a topbar antiga.
+    driver.execute_cdp_cmd('Network.enable',{})
+    driver.execute_cdp_cmd('Network.setBlockedURLs',{'urls':['*game.js*']})
+    driver.get(base+'game.html?campaign=1&level=1')
+    assert js("return getComputedStyle(document.querySelector('.topbar')).display")== 'none'
+    assert js("return getComputedStyle(document.querySelector('.campaign-entry-loading')).display")=='grid'
+    no_canvas()
+    driver.execute_cdp_cmd('Network.setBlockedURLs',{'urls':[]})
+    driver.get_log('browser')
+    driver.get(base+'game.html?campaign=1')
+    wait.until(lambda d:js("return !!document.getElementById('campanha') && !document.getElementById('campanha').hidden"))
+    no_canvas()
+    driver.get(base+'game.html')
+    wait.until(lambda d:js("return !!document.getElementById('modos') && !document.getElementById('modos').hidden"))
+    no_canvas()
+    driver.get(base)
+    wait.until(lambda d:js("return document.body.classList.contains('at-home')"))
     click('#theme-toggle')
     assert js("return document.documentElement.dataset.theme")=='light'
     click('#theme-toggle')

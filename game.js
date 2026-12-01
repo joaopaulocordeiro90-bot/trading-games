@@ -2083,8 +2083,7 @@ async function loadGameData() {
       setStage('scenario_select');
       window.selectScenarioMode('expert');
     } else {
-      if (calibEnabled) setStage('tutorial_0');
-      else location.replace('./#modos');
+      location.replace('./#modos');
     }
   } catch (err) {
     screen.innerHTML = `
@@ -2523,12 +2522,13 @@ function renderStage() {
   }
   const rd = getRoundData(state.round || 1);
 
-  if (state.stage === "mode_select") return renderPrimaryModeSelect();
+  if (state.stage === "mode_select") { location.replace('./#modos'); return; }
   if (state.stage === "scenario_select") return renderScenarioModeSelect();
   // O menu da campanha é o portal oficial; jamais renderizado por imagem.
   if (state.stage === "campaign_result") return renderCampaignResultScreen();
 
   // ✅ TUTORIAL (5 telas antes do Start)
+  if (state.stage === 'tutorial_0') { location.replace('./#modos'); return; }
   if (state.stage && String(state.stage).startsWith("tutorial_")) {
     const sid = String(state.stage);
     const idx = parseInt(sid.split("_")[1] || "0", 10) || 0;
