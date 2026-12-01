@@ -1,6 +1,6 @@
 /* Trading Games · Campanha L1 · apresentação cartográfica Leaflet/Esri.
    Nenhuma regra de negócio, pontuação ou cotação é recalculada aqui:
-   usa state/game.js e os hotspots originais para comprar/descartar/avançar. */
+   usa as operações nativas de state/game.js para comprar/descartar/avançar. */
 (function(){
 'use strict';
 const ROOT_ID='campaign-l1-realmap',COORDS={
@@ -213,7 +213,7 @@ function panel(){
    '<div class="l1m-eyebrow">LEITURA DE MERCADO · CENÁRIO SIMULADO</div><h3>'+esc(headline)+'</h3>'+reference+reaction+
    '<p class="l1m-note">'+esc(rd.market_signal||'Compare Chicago, câmbio e preço físico.')+'</p>'+
    '<p class="l1m-note"><b>Decisão:</b> '+esc(rd.decision_prompt||'Selecione uma origem ou aguarde.')+'</p>'+
-   '<div class="l1m-action-row"><button class="l1m-btn primary" type="button" data-l1m-tab="offers">Comparar ofertas →</button></div>';
+   '<div class="l1m-action-row"><button class="l1m-btn primary" type="button" data-l1m-tab="offers">Comparar ofertas →</button><button class="l1m-btn" type="button" data-l1m-action="news">Notícia completa</button></div>';
  } else if(ls==='offers'){
   html='<div class="l1m-eyebrow">OFERTAS EXW · ORIGENS SIMULADAS</div><p class="l1m-note">Selecione uma origem no mapa ou na lista. O frete cotado permanece o do cenário, independentemente do serviço de rotas.</p>';
   html+=offers().map(o=>{
@@ -250,7 +250,7 @@ function panel(){
    html+='<div class="l1m-stat"><span>Basis médio</span><strong>'+fmt(bk.basisAvg,1)+' ¢/bu</strong></div>'+
     '<div class="l1m-stat"><span>Margem indicativa</span><strong>US$ '+fmt(bk.pnlUsd,0)+'</strong></div>';
   } else html+='<p class="l1m-note">Os cálculos e a avaliação comercial completa aparecem no encerramento da quinta rodada.</p>';
-  html+='<p class="l1m-note"><b>Critério:</b> completar 60.000 t, respeitar o basis médio e preservar margem não negativa. Avaliação final de originação, margem, ocupação e disciplina.</p>';
+  html+='<p class="l1m-note"><b>Critério:</b> completar 60.000 t, respeitar o basis médio e preservar margem não negativa. Avaliação final de originação, margem, ocupação e disciplina.</p><button class="l1m-btn" type="button" data-l1m-action="partials">Consultar compras confirmadas</button>';
  }
  el('l1m-panel').innerHTML=html;
  el('l1m-progress-fill').style.width=Math.max(0,Math.min(100,p*100))+'%';
@@ -276,11 +276,6 @@ function selectOffer(id){
  // The route and zoom are part of selecting an offer, not an extra button.
  // This applies equally to an animated map marker or a sidebar list item.
  requestRoute();
-}
-function useOriginalHot(action){
- const hotspot=document.querySelector('[data-l1-hot="'+action+'"]');
- if(!hotspot){status('Controles do jogo ainda inicializando. Tente novamente.',true);return false;}
- hotspot.click();panel();return true;
 }
 function next(){
  if(!good())return;
@@ -344,10 +339,12 @@ function onClick(e){
  const btn=e.target.closest('[data-l1m-action]');if(!btn)return;
  const action=btn.dataset.l1mAction;
  if(action==='back'){unmount();backToCampaignMenu();return;}
+ if(action==='news'){setStage('r1_news');return;}
+ if(action==='partials'){openPartialsMenu();return;}
  if(action==='buy'){if(chosen()&&!bought()&&calculateCampaignBookSnapshot().missingT>0){openCampaignMapRoundDialog('purchase');}return;}
  if(action==='discard'){
   if(bought())return;
-  useOriginalHot('discard');
+  if(!window.discardCampaignNativeOffer())return;
   // Discard removes the offer selection, so the visual route must disappear too.
   if(!chosen()){stopRoute();general();status('');}
   return;
